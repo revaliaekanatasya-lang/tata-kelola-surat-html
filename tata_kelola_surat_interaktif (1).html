@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografis Interaktif: Tata Kelola Surat - SMK Administrasi Perkantoran</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#1E88E5',
+                            light: '#64B5F6',
+                            dark: '#1565C0',
+                        },
+                        secondary: {
+                            DEFAULT: '#FFC107',
+                            light: '#FFE082',
+                            dark: '#FFA000',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2 family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Custom scrollbar for mobile frame */
+        .portrait-viewport::-webkit-scrollbar {
+            width: 6px;
+        }
+        .portrait-viewport::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .portrait-viewport::-webkit-scrollbar-thumb {
+            background: rgba(30, 136, 229, 0.3);
+            border-radius: 20px;
+        }
+        .portrait-viewport::-webkit-scrollbar-thumb:hover {
+            background: rgba(30, 136, 229, 0.6);
+        }
+        /* Ripple effect animation */
+        .ripple {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+            pointer-events: none;
+        }
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+        /* Scroll Reveal Effect styles */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Desktop background decor */
+        .decor-blob {
+            filter: blur(80px);
+            opacity: 0.15;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors duration-300 min-h-screen flex justify-center items-center overflow-x-hidden md:py-8">
+
+    <!-- Desktop ambient glowing blobs -->
+    <div class="hidden md:block absolute top-10 left-10 w-96 h-96 bg-primary rounded-full decor-blob"></div>
+    <div class="hidden md:block absolute bottom-10 right-10 w-96 h-96 bg-secondary rounded-full decor-blob"></div>
+    <div class="hidden md:block fixed left-6 top-1/2 -translate-y-1/2 max-w-xs text-slate-400 dark:text-slate-600 text-sm pointer-events-none p-4">
+        <p class="font-bold text-primary mb-2"><i class="fa-solid fa-mobile-screen-button mr-2"></i>TAMPILAN PORTRAIT AKTIF</p>
+        <span>Website ini telah dioptimalkan dalam format layout tegak (Mobile-First) untuk kenyamanan belajar mandiri interaktif yang fokus pada satu alur.</span>
+    </div>
+
+    <!-- MAIN PORTRAIT EMBED CONTAINER -->
+    <!-- This locks the website into a gorgeous vertical frame on desktop, and behaves full-screen on mobile -->
+    <div class="w-full max-w-[500px] h-screen md:h-[880px] bg-slate-50 dark:bg-slate-900 md:rounded-[40px] md:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.3)] border border-slate-200/60 dark:border-slate-800/80 relative flex flex-col overflow-hidden">
+        
+        <!-- 1. READING PROGRESS BAR -->
+        <div class="absolute top-0 left-0 w-full h-[5px] bg-slate-200 dark:bg-slate-800 z-50">
+            <div id="readingProgress" class="h-full bg-gradient-to-r from-primary to-secondary transition-all duration-100 w-0"></div>
+        </div>
+
+        <!-- 2. STICKY COMPACT HEADER -->
+        <header class="w-full h-16 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/50 dark:border-slate-800/50 px-5 flex justify-between items-center z-40 shrink-0">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                    <i class="fa-solid fa-file-signature text-primary text-sm"></i>
+                </div>
+                <span class="font-bold text-sm tracking-tight text-primary">SMK ADMPER</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <!-- Theme Toggle -->
+                <button id="themeBtn" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-primary transition-all duration-200" aria-label="Toggle Theme" data-tooltip="Ubah Tema">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <!-- Menu Drawer Button -->
+                <button id="menuToggleBtn" class="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center hover:bg-primary-dark shadow-md shadow-primary/20 transition-all duration-200" aria-label="Menu Daftar Isi">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- SCROLLABLE CORE VIEWPORT -->
+        <div id="scrollViewport" class="portrait-viewport flex-1 overflow-y-auto overflow-x-hidden scroll-smooth pb-20">
+            
+            <!-- 3. HERO SECTION (PORTRAIT EXCLUSIVE DESIGN) -->
+            <section id="home" class="min-h-[85%] px-6 flex flex-col justify-center items-center text-center py-10 bg-gradient-to-b from-primary/5 via-secondary/5 to-transparent relative">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-primary text-[10px] font-bold tracking-wider uppercase mb-4">
+                    <i class="fa-solid fa-graduation-cap"></i> Media Pembelajaran Interaktif
+                </span>
+                
+                <!-- Large Custom Portrait Graphic Mockup -->
+                <div class="relative w-44 h-44 mb-6 flex justify-center items-center">
+                    <div class="absolute inset-0 bg-primary/10 dark:bg-primary/20 rounded-full animate-pulse scale-90"></div>
+                    <!-- Central Portrait SVG Illustration representing office & letters -->
+                    <svg class="w-32 h-32 relative drop-shadow-xl" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="25" y="15" width="70" height="90" rx="12" fill="white" stroke="#1E88E5" stroke-width="4" class="dark:fill-slate-800"/>
+                        <path d="M35 35H85" stroke="#1E88E5" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M35 50H75" stroke="#FFC107" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M35 65H85" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M35 80H65" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="80" cy="80" r="14" fill="#FFC107" stroke="white" stroke-width="2"/>
+                        <path d="M76 80L84 80" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M80 76L80 84" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight mb-3">
+                    Tata Kelola <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Surat</span>
+                </h1>
+                <p class="text-xs text-slate-500 dark:text-slate-400 max-w-sm mb-8 leading-relaxed">
+                    Mengelola surat secara sistematis untuk mendukung administrasi yang tertib, efektif, dan profesional di instansi modern.
+                </p>
+                <a href="#pengertian" class="btn btn-primary btn-ripple px-8 py-3.5 rounded-full text-sm font-semibold flex items-center gap-2 shadow-lg shadow-primary/20 bg-primary text-white hover:bg-primary-dark transition-all">
+                    <i class="fa-solid fa-circle-play"></i> Mulai Belajar
+                </a>
+            </section>
+
+            <!-- 4. MAIN CONTENT MODULES (VERTICAL CASCADE) -->
+            <div class="px-5 space-y-12 py-6">
+
+                <!-- MODULE 1: PENGERTIAN -->
+                <section id="pengertian" class="reveal pt-4 border-t border-slate-200/40 dark:border-slate-800/40">
+                    <div class="text-center mb-6">
+                        <div class="w-10 h-10 bg-primary/10 text-primary rounded-xl flex items-center justify-center mx-auto mb-2">
+                            <i class="fa-solid fa-info-circle text-lg"></i>
+                        </div>
+                        <h2 class="text-lg font-bold">1. Pengertian Tata Kelola</h2>
+                    </div>
+                    <div class="bg-white dark:bg-slate-800/50 p-5 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/80 space-y-4">
+                        <div class="flex justify-center">
+                            <div class="text-4xl">📬</div>
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 text-justify leading-relaxed">
+                            <strong>Tata kelola surat</strong> merupakan seluruh proses pengelolaan surat masuk maupun surat keluar yang dilakukan secara sistematis mulai dari penerimaan, pencatatan, pemeriksaan, pendistribusian, tindak lanjut, hingga penyimpanan arsip secara aman.
+                        </p>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 text-justify leading-relaxed">
+                            Di lingkungan perkantoran moderen, kelancaran sirkulasi pesan sangat ditentukan oleh ketertiban prosedur persuratan. Administrasi perkantoran yang profesional dapat mewujudkan komunikasi eksternal dan internal yang sehat tanpa adanya distorsi informasi.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- MODULE 2: TUJUAN -->
+                <section id="tujuan" class="reveal pt-4 border-t border-slate-200/40 dark:border-slate-800/40">
+                    <div class="text-center mb-6">
+                        <div class="w-10 h-10 bg-secondary/10 text-secondary rounded-xl flex items-center justify-center mx-auto mb-2">
+                            <i class="fa-solid fa-bullseye text-lg"></i>
+                        </div>
+                        <h2 class="text-lg font-bold">2. Tujuan Tata Kelola</h2>
+                        <p class="text-[10px] text-slate-400">Ketuk tujuan untuk membaca ringkasannya</p>
+                    </div>
+                    
+                    <!-- Vertical Accordion Goals -->
+                    <div class="space-y-2">
+                        <!-- Goal 1 -->
+                        <div class="bg-white dark:bg-slate-800/50 rounded-xl overflow-hidden border border-slate-100 dark:border-slate-800">
+                            <button onclick="toggleAccordion(this)" class="w-full px-4 py-3 text-left flex justify-between items-center text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-all">
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-comments text-primary"></i> Memperlancar Komunikasi</span>
+                                <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200"></i>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 bg-slate-50/50 dark:bg-slate-900/30">
+                                <p class="p-4 text-[11px] text-slate-500 leading-relaxed">Memastikan informasi yang terkirim dari komunikator tersampaikan seutuhnya tanpa adanya salah interpretasi makna.</p>
+                            </div>
+                        </div>
+                        <!-- Goal 2 -->
+                        <div class="bg-white dark:bg-slate-800/50 rounded-xl overflow-hidden border border-slate-100 dark:border-slate-800">
+                            <button onclick="toggleAccordion(this)" class="w-full px-4 py-3 text-left flex justify-between items-center text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-all">
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-folder-open text-primary"></i> Menjaga Ketertiban</span>
+                                <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200"></i>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 bg-slate-50/50 dark:bg-slate-900/30">
+                                <p class="p-4 text-[11px] text-slate-500 leading-relaxed">Menghindari tumpukan dokumen liar yang tidak terregistrasi di log harian administrasi.</p>
+                            </div>
+                        </div>
+                        <!-- Goal 3 -->
+                        <div class="bg-white dark:bg-slate-800/50 rounded-xl overflow-hidden border border-slate-100 dark:border-slate-800">
+                            <button onclick="toggleAccordion(this)" class="w-full px-4 py-3 text-left flex justify-between items-center text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-all">
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-magnifying-glass text-primary"></i> Mempermudah Pencarian</span>
+                                <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200"></i>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 bg-slate-50/50 dark:bg-slate-900/30">
+                                <p class="p-4 text-[11px] text-slate-500 leading-relaxed">Menjamin penemuan kembali arsip penting hanya dalam hitungan detik saat dibutuhkan mendadak oleh manajemen.</p>
+                            </div>
+                        </div>
+                        <!-- Goal 4 -->
+                        <div class="bg-white dark:bg-slate-800/50 rounded-xl overflow-hidden border border-slate-100 dark:border-slate-800">
+                            <button onclick="toggleAccordion(this)" class="w-full px-4 py-3 text-left flex justify-between items-center text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-all">
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-primary"></i> Keamanan Arsip</span>
+                                <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200"></i>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 bg-slate-50/50 dark:bg-slate-900/30">
+                                <p class="p-4 text-[11px] text-slate-500 leading-relaxed">Menjaga isi rahasia naskah resmi agar tidak terekspos keluar atau mengalami kerusakan fisik.</p>
+                            </div>
+                        </div>
+                        <!-- Goal 5 -->
+                        <div class="bg-white dark:bg-slate-800/50 rounded-xl overflow-hidden border border-slate-100 dark:border-slate-800">
+                            <button onclick="toggleAccordion(this)" class="w-full px-4 py-3 text-left flex justify-between items-center text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-all">
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-gavel text-primary"></i> Menjadi Bukti Hukum</span>
+                                <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200"></i>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 bg-slate-50/50 dark:bg-slate-900/30">
+                                <p class="p-4 text-[11px] text-slate-500 leading-relaxed">Berperan sebagai bukti otentik yang sah secara hukum atas segala bentuk transaksi di instansi terkait.</p>
+                            </div>
+                        </div>
+                        <!-- Goal 6 -->
+                        <div class="bg-white dark:bg-slate-800/50 rounded-xl overflow-hidden border border-slate-100 dark:border-slate-800">
+                            <button onclick="toggleAccordion(this)" class="w-full px-4 py-3 text-left flex justify-between items-center text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-all">
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-bolt text-primary"></i> Efisiensi Kerja</span>
+                                <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200"></i>
+                            </button>
+                            <div class="max-h-0 overflow-hidden transition-all duration-300 bg-slate-50/50 dark:bg-slate-900/30">
+                                <p class="p-4 text-[11px] text-slate-500 leading-relaxed">Mempercepat rantai birokrasi koordinasi kerja antar divisi secara taktis.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 3: JENIS SURAT -->
+                <section id="jenis" class="reveal pt-4 border-t border-slate-200/40 dark:border-slate-800/40">
+                    <div class="text-center mb-6">
+                        <div class="w-10 h-10 bg-primary/10 text-primary rounded-xl flex items-center justify-center mx-auto mb-2">
+                            <i class="fa-solid fa-envelope-open-text text-lg"></i>
+                        </div>
+                        <h2 class="text-lg font-bold">3. Jenis Surat Utama</h2>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Surat Masuk Card -->
+                        <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border-l-4 border-primary shadow-sm space-y-3">
+                            <span class="text-xs font-bold text-primary flex items-center gap-1">
+                                <i class="fa-solid fa-circle-arrow-down"></i> SURAT MASUK
+                            </span>
+                            <p class="text-[11px] text-slate-500">Surat yang diterima dari pihak luar instansi/organisasi.</p>
+                            <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+                                <div class="bg-slate-100 dark:bg-slate-700/50 px-2 py-1.5 rounded flex items-center gap-1">✉️ Undangan</div>
+                                <div class="bg-slate-100 dark:bg-slate-700/50 px-2 py-1.5 rounded flex items-center gap-1">✉️ Penawaran</div>
+                                <div class="bg-slate-100 dark:bg-slate-700/50 px-2 py-1.5 rounded flex items-center gap-1">✉️ Permohonan</div>
+                                <div class="bg-slate-100 dark:bg-slate-700/50 px-2 py-1.5 rounded flex items-center gap-1">✉️ Edaran</div>
+                            </div>
+                        </div>
+
+                        <!-- Surat Keluar Card -->
+                        <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border-l-4 border-secondary shadow-sm space-y-3">
+                            <span class="text-xs font-bold text-secondary flex items-center gap-1">
+                                <i class="fa-solid fa-circle-arrow-up"></i> SURAT KELUAR
+                            </span>
+                            <p class="text-[11px] text-slate-500">Surat yang dikirim instansi untuk pihak eksternal/unit luar.</p>
+                            <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+                                <div class="bg-slate-100 dark:bg-slate-700/50 px-2 py-1.5 rounded flex items-center gap-1">✈️ Balasan</div>
+                                <div class="bg-slate-100 dark:bg-slate-700/50 px-2 py-1.5 rounded flex items-center gap-1">✈️ Surat Tugas</div>
+                                <div class="bg-slate-100 dark:bg-slate-700/50 px-2 py-1.5 rounded flex items-center gap-1">✈️ Keputusan</div>
+                                <div class="bg-slate-100 dark:bg-slate-700/50 px-2 py-1.5 rounded flex items-center gap-1">✈️ Pemberitahuan</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 4: ALUR SURAT MASUK -->
+                <section id="alur-masuk" class="reveal pt-4 border-t border-slate-200/40 dark:border-slate-800/40">
+                    <div class="text-center mb-6">
+                        <div class="w-10 h-10 bg-primary/10 text-primary rounded-xl flex items-center justify-center mx-auto mb-2">
+                            <i class="fa-solid fa-right-to-bracket text-lg"></i>
+                        </div>
+                        <h2 class="text-lg font-bold">4. Alur Surat Masuk</h2>
+                        <p class="text-[10px] text-slate-400">Ketuk tiap tahap untuk detail prosedur</p>
+                    </div>
+
+                    <!-- Vertical Timeline -->
+                    <div class="relative pl-6 space-y-4">
+                        <!-- Connecting Glowing Line -->
+                        <div class="absolute top-2 left-2.5 bottom-2 w-0.5 bg-gradient-to-b from-primary via-primary-light to-secondary"></div>
+
+                        <!-- Step 1 -->
+                        <div onclick="toggleTimeline(this)" class="group cursor-pointer relative bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 transition-all">
+                            <div class="absolute -left-[23px] top-4 w-4 h-4 rounded-full bg-primary border-4 border-white dark:border-slate-900 group-hover:scale-125 transition-all"></div>
+                            <h3 class="text-xs font-bold flex justify-between items-center text-slate-900 dark:text-white">
+                                <span>1. Penerimaan Surat</span>
+                                <span class="text-[9px] bg-primary/10 text-primary px-1.5 py-0.5 rounded">Mulai</span>
+                            </h3>
+                            <p class="text-[11px] text-slate-500 mt-1 max-h-0 overflow-hidden transition-all duration-300">
+                                Menerima surat, memeriksa alamat pengirim, lalu membubuhkan tanda terima (paraf) pada kurir pembawa naskah surat.
+                            </p>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div onclick="toggleTimeline(this)" class="group cursor-pointer relative bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 transition-all">
+                            <div class="absolute -left-[23px] top-4 w-4 h-4 rounded-full bg-primary border-4 border-white dark:border-slate-900 group-hover:scale-125 transition-all"></div>
+                            <h3 class="text-xs font-bold text-slate-900 dark:text-white">2. Penyortiran</h3>
+                            <p class="text-[11px] text-slate-500 mt-1 max-h-0 overflow-hidden transition-all duration-300">
+                                Memilah surat masuk berdasarkan klasifikasi kepentingannya: surat rahasia, surat penting, atau surat dinas biasa.
+                            </p>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div onclick="toggleTimeline(this)" class="group cursor-pointer relative bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 transition-all">
+                            <div class="absolute -left-[23px] top-4 w-4 h-4 rounded-full bg-primary border-4 border-white dark:border-slate-900 group-hover:scale-125 transition-all"></div>
+                            <h3 class="text-xs font-bold text-slate-900 dark:text-white">3. Pemeriksaan</h3>
+                            <p class="text-[11px] text-slate-500 mt-1 max-h-0 overflow-hidden transition-all duration-300">
+                                Menguji kelengkapan lampiran fisik surat, nomor urut, kesesuaian stempel, serta keabsahan tanda tangan pengirim.
+                            </p>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div onclick="toggleTimeline(this)" class="group cursor-pointer relative bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 transition-all">
+                            <div class="absolute -left-[23px] top-4 w-4 h-4 rounded-full bg-primary border-4 border-white dark:border-slate-900 group-hover:scale-125 transition-all"></div>
+                            <h3 class="text-xs font-bold text-slate-900 dark:text-white">4. Pencatatan</h3>
+                            <p class="text-[11px] text-slate-500 mt-1 max-h-0 overflow-hidden transition-all duration-300">
+                                Melakukan pencatatan log identitas surat masuk pada Buku Agenda Surat Masuk atau Kartu Kendali digital.
+                            </p>
+                        </div>
+
+                        <!-- Step 5 -->
+                        <div onclick="toggleTimeline(this)" class="group cursor-pointer relative bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 transition-all">
+                            <div class="absolute -left-[23px] top-4 w-4 h-4 rounded-full bg-secondary border-4 border-white dark:border-slate-900 group-hover:scale-125 transition-all"></div>
+                            <h3 class="text-xs font-bold text-slate-900 dark:text-white">5. Disposisi Pimpinan</h3>
+                            <p class="text-[11px] text-slate-500 mt-1 max-h-0 overflow-hidden transition-all duration-300">
+                                Menyerahkan naskah kepada pimpinan untuk memohon keputusan atau perintah tindak lanjut yang ditulis di Lembar Disposisi.
+                            </p>
+                        </div>
+
+                        <!-- Step 6 -->
+                        <div onclick="toggleTimeline(this)" class="group cursor-pointer relative bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 transition-all">
+                            <div class="absolute -left-[23px] top-4 w-4 h-4 rounded-full bg-secondary border-4 border-white dark:border-slate-900 group-hover:scale-125 transition-all"></div>
+                            <h3 class="text-xs font-bold text-slate-900 dark:text-white">6. Distribusi</h3>
+                            <p class="text-[11px] text-slate-500 mt-1 max-h-0 overflow-hidden transition-all duration-300">
+                                Menyalurkan lembaran surat asli beserta disposisi pimpinan kepada pejabat atau divisi unit pelaksana terkait.
+                            </p>
+                        </div>
+
+                        <!-- Step 7 -->
+                        <div onclick="toggleTimeline(this)" class="group cursor-pointer relative bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 transition-all">
+                            <div class="absolute -left-[23px] top-4 w-4 h-4 rounded-full bg-secondary border-4 border-white dark:border-slate-900 group-hover:scale-125 transition-all"></div>
+                            <h3 class="text-xs font-bold text-slate-900 dark:text-white">7. Tindak Lanjut</h3>
+                            <p class="text-[11px] text-slate-500 mt-1 max-h-0 overflow-hidden transition-all duration-300">
+                                Unit pelaksana melaksanakan arahan instruksi tertulis pimpinan, seperti membalas surat atau memproses undangan dinas.
+                            </p>
+                        </div>
+
+                        <!-- Step 8 -->
+                        <div onclick="toggleTimeline(this)" class="group cursor-pointer relative bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 transition-all">
+                            <div class="absolute -left-[23px] top-4 w-4 h-4 rounded-full bg-secondary border-4 border-white dark:border-slate-900 group-hover:scale-125 transition-all"></div>
+                            <h3 class="text-xs font-bold flex justify-between items-center text-slate-900 dark:text-white">
+                                <span>8. Pengarsipan</span>
+                                <span class="text-[9px] bg-secondary/10 text-secondary-dark px-1.5 py-0.5 rounded">Selesai</span>
+                            </h3>
+                            <p class="text-[11px] text-slate-500 mt-1 max-h-0 overflow-hidden transition-all duration-300">
+                                Menyimpan surat secara tertib di dalam Filing Cabinet atau media penyimpanan data cloud berdasarkan sistem penataan kearsipan yang dipakai.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 5: ALUR SURAT KELUAR -->
+                <section id="alur-keluar" class="reveal pt-4 border-t border-slate-200/40 dark:border-slate-800/40">
+                    <div class="text-center mb-6">
+                        <div class="w-10 h-10 bg-secondary/10 text-secondary rounded-xl flex items-center justify-center mx-auto mb-2">
+                            <i class="fa-solid fa-right-from-bracket text-lg"></i>
+                        </div>
+                        <h2 class="text-lg font-bold">5. Alur Surat Keluar</h2>
+                        <p class="text-[10px] text-slate-400">Ketuk tiap tahap untuk detail prosedur</p>
+                    </div>
+
+                    <!-- Vertical Timeline (Surat Keluar) -->
+                    <div class="relative pl-6 space-y-4">
+                        <div class="absolute top-2 left-2.5 bottom-2 w-0.5 bg-gradient-to-b from-secondary to-primary"></div>
+
+                        <!-- Step 1 -->
+                        <div onclick="toggleTimeline(this)" class="group cursor-pointer relative bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 transition-all">
+                            <div class="absolute -left-[23px] top-4 w-4 h-4 rounded-full bg-secondary border-4 border-white dark:border-slate-900 group-hover:scale-125 transition-all"></div>
+                            <h3 class="text-xs font-bold flex justify-between items-center text-slate-900 dark:text-white">
+                                <span>1. Pembuatan Konsep</span>
+                                <span class="text-[9px] bg-secondary/10 text-secondary-dark px-1.5 py-0.5 rounded">Mulai</span>
+                            </h3>
+                            <p class="text-[11px] text-slate-500 mt-1 max-h-0 overflow-hidden transition-all duration-300">
+                                Membuat rancangan kasar (*draft*) naskah surat berdasarkan instruksi pimpinan atau inisiatif pelaksana kerja.
+                            </p>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div onclick="toggleTimeline(this)" class="group cursor-pointer relative bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 transition-all">
+                            <div class="absolute -left-[23px] top-4 w-4 h-4 rounded-full bg-secondary border-4 border-white dark:border-slate-900 group-hover:scale-125 transition-all"></div>
+                            <h3 class="text-xs font-bold text-slate-900 dark:text-white">2. Pemeriksaan / Koreksi</h3>
+                            <p class="text-[11px] text-slate-500 mt-1 max-h-0 overflow-hidden transition-all duration-300">
+                                Konsep dikoreksi oleh Kepala TU atau Sekretaris untuk memeriksa tata bahasa, tata letak, dan ejaan agar terlihat formal.
+                            </p>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div onclick="toggleTimeline(this)" class="group cursor-pointer relative bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 transition-all">
+                            <div class="absolute -left-[23px] top-4 w-4 h-4 rounded-full bg-secondary border-4 border-white dark:border-slate-900 group-hover:scale-125 transition-all"></div>
+                            <h3 class="text-xs font-bold text-slate-900 dark:text-white">3. Persetujuan Pimpinan</h3>
+                            <p class="text-[11px] text-slate-500 mt-1 max-h-0 overflow-hidden transition-all duration-300">
+                                Konsep surat diserahkan ke pimpinan untuk diverifikasi dan ditandai dengan paraf persetujuan formal pimpinan.
+                            </p>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div onclick="toggleTimeline(this)" class="group cursor-pointer relative bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 transition-all">
+                            <div class="absolute -left-[23px] top-4 w-4 h-4 rounded-full bg-secondary border-4 border-white dark:border-slate-900 group-hover:scale-125 transition-all"></div>
+                            <h3 class="text-xs font-bold text-slate-900 dark:text-white">4. Penomoran</h3>
+                            <p class="text-[11px] text-slate-500 mt-1 max-h-0 overflow-hidden transition-all duration-300">
+                                Memberikan nomor urut surat resmi berdasarkan kode klasifikasi surat yang diatur di organisasi dan mencatat di Agenda Keluar.
+                            </p>
+                        </div>
+
+                        <!-- Step 5 -->
+                        <div onclick="toggleTimeline(this)" class="group cursor-pointer relative bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 transition-all">
+                            <div class="absolute -left-[23px] top-4 w-4 h-4 rounded-full bg-primary border-4 border-white dark:border-slate-900 group-hover:scale-125 transition-all"></div>
+                            <h3 class="text-xs font-bold text-slate-900 dark:text-white">5. Penandatanganan</h3>
+                            <p class="text-[11px] text-slate-500 mt-1 max-h-0 overflow-hidden transition-all duration-300">
+                                Surat ditandatangani secara basah (pena) atau menggunakan Tanda Tangan Elektronik (TTE) tersertifikasi oleh pejabat yang sah.
+                            </p>
+                        </div>
+
+                        <!-- Step 6 -->
+                        <div onclick="toggleTimeline(this)" class="group cursor-pointer relative bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 transition-all">
+                            <div class="absolute -left-[23px] top-4 w-4 h-4 rounded-full bg-primary border-4 border-white dark:border-slate-900 group-hover:scale-125 transition-all"></div>
+                            <h3 class="text-xs font-bold text-slate-900 dark:text-white">6. Penggandaan</h3>
+                            <p class="text-[11px] text-slate-500 mt-1 max-h-0 overflow-hidden transition-all duration-300">
+                                Melipatgandakan surat sesuai jumlah tujuan distribusi atau instansi eksternal penerima, serta menyisihkan satu lembar arsip.
+                            </p>
+                        </div>
+
+                        <!-- Step 7 -->
+                        <div onclick="toggleTimeline(this)" class="group cursor-pointer relative bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 transition-all">
+                            <div class="absolute -left-[23px] top-4 w-4 h-4 rounded-full bg-primary border-4 border-white dark:border-slate-900 group-hover:scale-125 transition-all"></div>
+                            <h3 class="text-xs font-bold text-slate-900 dark:text-white">7. Pengiriman</h3>
+                            <p class="text-[11px] text-slate-500 mt-1 max-h-0 overflow-hidden transition-all duration-300">
+                                Mengirimkan surat fisik asli kepada instansi penerima melalui kurir kantor, Pos, ekspedisi kurir ekspres, atau email instansi.
+                            </p>
+                        </div>
+
+                        <!-- Step 8 -->
+                        <div onclick="toggleTimeline(this)" class="group cursor-pointer relative bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 transition-all">
+                            <div class="absolute -left-[23px] top-4 w-4 h-4 rounded-full bg-primary border-4 border-white dark:border-slate-900 group-hover:scale-125 transition-all"></div>
+                            <h3 class="text-xs font-bold flex justify-between items-center text-slate-900 dark:text-white">
+                                <span>8. Pengarsipan</span>
+                                <span class="text-[9px] bg-primary/10 text-primary px-1.5 py-0.5 rounded">Selesai</span>
+                            </h3>
+                            <p class="text-[11px] text-slate-500 mt-1 max-h-0 overflow-hidden transition-all duration-300">
+                                Lembar konsep surat asli beserta salinan surat keluar disimpan secara tertib menggunakan sistem penyimpanan yang terstandar.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 6: SISTEM PENGARSIPAN -->
+                <section id="pengarsipan" class="reveal pt-4 border-t border-slate-200/40 dark:border-slate-800/40">
+                    <div class="text-center mb-6">
+                        <div class="w-10 h-10 bg-primary/10 text-primary rounded-xl flex items-center justify-center mx-auto mb-2">
+                            <i class="fa-solid fa-box-archive text-lg"></i>
+                        </div>
+                        <h2 class="text-lg font-bold">6. Sistem Pengarsipan</h2>
+                        <p class="text-[10px] text-slate-400">Metode klasifikasi penemuan kembali berkas</p>
+                    </div>
+
+                    <!-- Compact Vertical Cards of Archiving System -->
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 p-3 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
+                            <div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-xl shrink-0">📂</div>
+                            <div>
+                                <h4 class="text-xs font-bold">Sistem Abjad</h4>
+                                <p class="text-[10px] text-slate-400">Pemberkasan sesuai nama orang, lembaga, atau organisasi diurutkan A-Z.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
+                            <div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-xl shrink-0">📅</div>
+                            <div>
+                                <h4 class="text-xs font-bold">Sistem Tanggal</h4>
+                                <p class="text-[10px] text-slate-400">Pemberkasan kronologis berurut dari tahun, bulan, dan tanggal surat.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
+                            <div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-xl shrink-0">🗺️</div>
+                            <div>
+                                <h4 class="text-xs font-bold">Sistem Wilayah</h4>
+                                <p class="text-[10px] text-slate-400">Penyusunan berkas berpatokan asal geografi pengirim atau alamat tujuan surat.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
+                            <div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-xl shrink-0">💼</div>
+                            <div>
+                                <h4 class="text-xs font-bold">Sistem Masalah</h4>
+                                <p class="text-[10px] text-slate-400">Pengelompokan berkas surat atas dasar perihal utama atau klasifikasi isi pokok masalah.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
+                            <div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-xl shrink-0">🔢</div>
+                            <div>
+                                <h4 class="text-xs font-bold">Sistem Nomor</h4>
+                                <p class="text-[10px] text-slate-400">Pemberian kode numerik sistematis (misal: kode desimal perihal kearsipan).</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 7: PERALATAN TATA KELOLA -->
+                <section id="peralatan" class="reveal pt-4 border-t border-slate-200/40 dark:border-slate-800/40">
+                    <div class="text-center mb-6">
+                        <div class="w-10 h-10 bg-secondary/10 text-secondary rounded-xl flex items-center justify-center mx-auto mb-2">
+                            <i class="fa-solid fa-toolbox text-lg"></i>
+                        </div>
+                        <h2 class="text-lg font-bold">7. Peralatan Kantor</h2>
+                        <p class="text-[10px] text-slate-400">Gawai penunjang efektivitas kearsipan</p>
+                    </div>
+
+                    <!-- Compact 2-column Grid for portrait mockups -->
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div class="bg-white dark:bg-slate-800 p-3 rounded-xl border border-slate-100 dark:border-slate-800/80 text-center hover:scale-105 transition-transform">
+                            <span class="text-2xl block mb-1">📁</span>
+                            <h4 class="text-[10px] font-bold">Filing Cabinet</h4>
+                            <p class="text-[8px] text-slate-400 mt-1 leading-tight">Lemari baja berlaci penyimpanan folder.</p>
+                        </div>
+                        <div class="bg-white dark:bg-slate-800 p-3 rounded-xl border border-slate-100 dark:border-slate-800/80 text-center hover:scale-105 transition-transform">
+                            <span class="text-2xl block mb-1">📂</span>
+                            <h4 class="text-[10px] font-bold">Folder</h4>
+                            <p class="text-[8px] text-slate-400 mt-1 leading-tight">Map tebal pelindung himpunan berkas.</p>
+                        </div>
+                        <div class="bg-white dark:bg-slate-800 p-3 rounded-xl border border-slate-100 dark:border-slate-800/80 text-center hover:scale-105 transition-transform">
+                            <span class="text-2xl block mb-1">🗂️</span>
+                            <h4 class="text-[10px] font-bold">Map Sekat</h4>
+                            <p class="text-[8px] text-slate-400 mt-1 leading-tight">Penyekat klasifikasi penanda arsip.</p>
+                        </div>
+                        <div class="bg-white dark:bg-slate-800 p-3 rounded-xl border border-slate-100 dark:border-slate-800/80 text-center hover:scale-105 transition-transform">
+                            <span class="text-2xl block mb-1">💻</span>
+                            <h4 class="text-[10px] font-bold">Komputer</h4>
+                            <p class="text-[8px] text-slate-400 mt-1 leading-tight">Pengolah data konsep & kelola email.</p>
+                        </div>
+                        <div class="bg-white dark:bg-slate-800 p-3 rounded-xl border border-slate-100 dark:border-slate-800/80 text-center hover:scale-105 transition-transform">
+                            <span class="text-2xl block mb-1">🖨️</span>
+                            <h4 class="text-[10px] font-bold">Printer</h4>
+                            <p class="text-[8px] text-slate-400 mt-1 leading-tight">Alat cetak berkas digital ke kertas.</p>
+                        </div>
+                        <div class="bg-white dark:bg-slate-800 p-3 rounded-xl border border-slate-100 dark:border-slate-800/80 text-center hover:scale-105 transition-transform">
+                            <span class="text-2xl block mb-1">📠</span>
+                            <h4 class="text-[10px] font-bold">Scanner</h4>
+                            <p class="text-[8px] text-slate-400 mt-1 leading-tight">Pemindai surat kertas ke berkas digital.</p>
+                        </div>
+                        <div class="bg-white dark:bg-slate-800 p-3 rounded-xl border border-slate-100 dark:border-slate-800/80 text-center hover:scale-105 transition-transform">
+                            <span class="text-2xl block mb-1">🖊️</span>
+                            <h4 class="text-[10px] font-bold">Stempel</h4>
+                            <p class="text-[8px] text-slate-400 mt-1 leading-tight">Cap legalitas bukti autentisitas surat.</p>
+                        </div>
+                        <div class="bg-white dark:bg-slate-800 p-3 rounded-xl border border-slate-100 dark:border-slate-800/80 text-center hover:scale-105 transition-transform">
+                            <span class="text-2xl block mb-1">📋</span>
+                            <h4 class="text-[10px] font-bold">Buku Agenda</h4>
+                            <p class="text-[8px] text-slate-400 mt-1 leading-tight">Log book riwayat pencatatan surat.</p>
+                        </div>
+                        <div class="bg-white dark:bg-slate-800 p-3 rounded-xl border border-slate-100 dark:border-slate-800/80 text-center hover:scale-105 transition-transform col-span-2">
+                            <span class="text-2xl block mb-1">☁️</span>
+                            <h4 class="text-[10px] font-bold">Cloud Storage</h4>
+                            <p class="text-[8px] text-slate-400 mt-1 leading-tight">Penyimpanan naskah digital yang aman dan dapat diakses kapan saja.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 8: MENGAPA TATA KELOLA PENTING -->
+                <section id="pentingnya" class="reveal pt-4 border-t border-slate-200/40 dark:border-slate-800/40">
+                    <div class="text-center mb-6">
+                        <div class="w-10 h-10 bg-primary/10 text-primary rounded-xl flex items-center justify-center mx-auto mb-2">
+                            <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                        </div>
+                        <h2 class="text-lg font-bold">8. Mengapa Penting?</h2>
+                    </div>
+
+                    <!-- Infografis Vertikal Card -->
+                    <div class="bg-gradient-to-br from-primary to-primary-dark text-white p-5 rounded-2xl shadow-sm space-y-4">
+                        <h3 class="text-xs font-bold border-b border-white/20 pb-2">Esensi Manajemen Profesional:</h3>
+                        <div class="space-y-3 text-[10px]">
+                            <div class="flex gap-2.5 items-start">
+                                <span class="bg-white/20 w-5 h-5 rounded-full flex items-center justify-center font-bold shrink-0">1</span>
+                                <p><strong>Komunikasi Efektif:</strong> Tidak ada pesan yang hilang atau terlambat ditangani oleh tim kerja.</p>
+                            </div>
+                            <div class="flex gap-2.5 items-start">
+                                <span class="bg-white/20 w-5 h-5 rounded-full flex items-center justify-center font-bold shrink-0">2</span>
+                                <p><strong>Efisiensi Pekerjaan:</strong> Menghemat waktu berharga pegawai dari urusan mencari dokumen berserakan.</p>
+                            </div>
+                            <div class="flex gap-2.5 items-start">
+                                <span class="bg-white/20 w-5 h-5 rounded-full flex items-center justify-center font-bold shrink-0">3</span>
+                                <p><strong>Keamanan Arsip:</strong> Dokumen penting rahasia terproteksi maksimal.</p>
+                            </div>
+                            <div class="flex gap-2.5 items-start">
+                                <span class="bg-white/20 w-5 h-5 rounded-full flex items-center justify-center font-bold shrink-0">4</span>
+                                <p><strong>Alat Bukti Otentik:</strong> Dasar rekaman valid jika di masa depan terdapat permasalahan hukum.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 9: CONTOH KASUS -->
+                <section id="contoh-kasus" class="reveal pt-4 border-t border-slate-200/40 dark:border-slate-800/40">
+                    <div class="text-center mb-6">
+                        <div class="w-10 h-10 bg-secondary/10 text-secondary rounded-xl flex items-center justify-center mx-auto mb-2">
+                            <i class="fa-solid fa-lightbulb text-lg"></i>
+                        </div>
+                        <h2 class="text-lg font-bold">9. Contoh Kasus</h2>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 space-y-3">
+                        <span class="text-[9px] bg-secondary/20 text-secondary-dark px-2 py-0.5 rounded font-bold uppercase">Kasus di Sekolah</span>
+                        <h3 class="text-xs font-bold leading-tight">Undangan Lomba dari Dinas Pendidikan</h3>
+                        <p class="text-[11px] text-slate-500 text-justify">SMK Nusantara baru saja kedatangan kurir membawa lembar surat undangan resmi kejuaraan. Bagaimanakah alur penanganannya?</p>
+                        
+                        <button onclick="toggleCase()" class="btn btn-secondary btn-ripple w-full py-2.5 rounded-xl text-[11px] font-bold">
+                            <i id="caseIcon" class="fa-solid fa-eye mr-1"></i> Tampilkan Alur Solusi
+                        </button>
+
+                        <!-- Answer Details -->
+                        <div id="caseAnswer" class="max-h-0 overflow-hidden transition-all duration-300 space-y-2 pt-2 border-t border-dashed border-slate-100 dark:border-slate-700">
+                            <div class="text-[10px] text-slate-500 space-y-2">
+                                <div class="flex gap-2"><span class="font-bold text-primary">1.</span> TU menerima surat, paraf resi ekspedisi.</div>
+                                <div class="flex gap-2"><span class="font-bold text-primary">2.</span> TU mencatatkan surat di Buku Agenda Masuk.</div>
+                                <div class="flex gap-2"><span class="font-bold text-primary">3.</span> Diserahkan ke Kepala Sekolah untuk diisi Lembar Disposisi.</div>
+                                <div class="flex gap-2"><span class="font-bold text-primary">4.</span> Diteruskan ke Wakasek Kesiswaan untuk mempersiapkan delegasi.</div>
+                                <div class="flex gap-2"><span class="font-bold text-primary">5.</span> Surat diarsipkan di cabinet bersandi urutan kesiswaan.</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 10: RINGKASAN MIND MAP (VERTICAL STYLE) -->
+                <section id="ringkasan" class="reveal pt-4 border-t border-slate-200/40 dark:border-slate-800/40">
+                    <div class="text-center mb-6">
+                        <div class="w-10 h-10 bg-primary/10 text-primary rounded-xl flex items-center justify-center mx-auto mb-2">
+                            <i class="fa-solid fa-sitemap text-lg"></i>
+                        </div>
+                        <h2 class="text-lg font-bold">10. Mind Map Ringkasan</h2>
+                    </div>
+
+                    <!-- Portrait Vertical Flow Mindmap -->
+                    <div class="flex flex-col items-center space-y-4">
+                        <div class="bg-primary text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-md text-center w-48 relative">
+                            TATA KELOLA SURAT
+                        </div>
+                        
+                        <!-- Connector Line -->
+                        <div class="w-0.5 h-6 bg-slate-300 dark:bg-slate-700"></div>
+
+                        <!-- Level 1 Branch 1 -->
+                        <div class="grid grid-cols-2 gap-4 w-full">
+                            <div class="bg-white dark:bg-slate-800 p-2.5 rounded-xl border border-primary/20 text-center text-[10px] font-bold">
+                                📥 Surat Masuk
+                                <div class="text-[8px] text-slate-400 font-normal mt-1">Penerimaan - Disposisi - Arsip</div>
+                            </div>
+                            <div class="bg-white dark:bg-slate-800 p-2.5 rounded-xl border border-primary/20 text-center text-[10px] font-bold">
+                                📤 Surat Keluar
+                                <div class="text-[8px] text-slate-400 font-normal mt-1">Konsep - Penomoran - Kirim</div>
+                            </div>
+                        </div>
+
+                        <!-- Connector Line -->
+                        <div class="w-0.5 h-6 bg-slate-300 dark:bg-slate-700"></div>
+
+                        <!-- Level 1 Branch 2 -->
+                        <div class="grid grid-cols-2 gap-4 w-full">
+                            <div class="bg-white dark:bg-slate-800 p-2.5 rounded-xl border border-primary/20 text-center text-[10px] font-bold">
+                                📁 5 Sistem Arsip
+                                <div class="text-[8px] text-slate-400 font-normal mt-1">Abjad, Tanggal, Wilayah, Masalah, No</div>
+                            </div>
+                            <div class="bg-white dark:bg-slate-800 p-2.5 rounded-xl border border-primary/20 text-center text-[10px] font-bold">
+                                ⚙️ Peralatan
+                                <div class="text-[8px] text-slate-400 font-normal mt-1">Cabinet, Folder, Cloud Storage</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 11: LATIHAN SOAL INTERAKTIF (KUIS) -->
+                <section id="latihan-soal" class="reveal pt-4 border-t border-slate-200/40 dark:border-slate-800/40">
+                    <div class="text-center mb-6">
+                        <div class="w-10 h-10 bg-primary/10 text-primary rounded-xl flex items-center justify-center mx-auto mb-2">
+                            <i class="fa-solid fa-graduation-cap text-lg"></i>
+                        </div>
+                        <h2 class="text-lg font-bold">Latihan Soal (Kuis)</h2>
+                        <p class="text-[10px] text-slate-400">Kerjakan 10 soal uji pemahaman</p>
+                    </div>
+
+                    <!-- Active Quiz Card -->
+                    <div id="quizCard" class="bg-white dark:bg-slate-800 p-5 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 space-y-4">
+                        <!-- Progress info -->
+                        <div class="flex justify-between items-center text-[10px] font-semibold text-slate-400">
+                            <span>Soal <strong id="qNum" class="text-primary">1</strong> dari 10</span>
+                            <span>Skor: <strong id="qScore" class="text-secondary">0</strong></span>
+                        </div>
+                        <div class="h-1 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
+                            <div id="qProgress" class="h-full bg-primary transition-all duration-300 w-[10%]"></div>
+                        </div>
+
+                        <!-- Question text -->
+                        <p id="qText" class="text-xs font-bold leading-relaxed text-slate-800 dark:text-white min-h-[50px]"></p>
+
+                        <!-- Options stack -->
+                        <div id="qOptions" class="space-y-2"></div>
+
+                        <!-- Explanatory feedback -->
+                        <div id="qFeedback" class="hidden p-3 rounded-xl text-[10px] border-l-4 leading-relaxed"></div>
+
+                        <!-- Next Action -->
+                        <button id="qNextBtn" disabled onclick="nextQuestion()" class="w-full py-2.5 rounded-xl bg-primary text-white hover:bg-primary-dark font-bold text-xs flex justify-center items-center gap-1.5 transition-all disabled:opacity-50">
+                            Selanjutnya <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Quiz Results Screen (Hidden initially) -->
+                    <div id="quizResult" class="hidden bg-white dark:bg-slate-800 p-5 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 text-center space-y-4">
+                        <div class="w-24 h-24 rounded-full border-4 border-primary flex flex-col items-center justify-center mx-auto bg-primary/5">
+                            <span id="finalScore" class="text-2xl font-black text-primary">0</span>
+                            <span class="text-[9px] text-slate-400">SKOR AKHIR</span>
+                        </div>
+                        <h3 id="resultTitle" class="text-sm font-bold text-slate-800 dark:text-white"></h3>
+                        <p id="resultComment" class="text-[10px] text-slate-400 leading-relaxed px-4"></p>
+                        <button onclick="restartQuiz()" class="btn btn-primary btn-ripple py-2.5 px-6 rounded-xl text-xs font-bold">
+                            <i class="fa-solid fa-rotate-left mr-1"></i> Ulangi Kuis
+                        </button>
+                    </div>
+                </section>
+
+                <!-- MODULE 12: REFERENSI -->
+                <section id="referensi" class="reveal pt-4 border-t border-slate-200/40 dark:border-slate-800/40">
+                    <div class="text-center mb-6">
+                        <div class="w-10 h-10 bg-primary/10 text-primary rounded-xl flex items-center justify-center mx-auto mb-2">
+                            <i class="fa-solid fa-book text-lg"></i>
+                        </div>
+                        <h2 class="text-lg font-bold">Referensi Materi</h2>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
+                        <ul class="space-y-3 text-[10px] text-slate-500">
+                            <li class="flex gap-2"><i class="fa-solid fa-bookmark text-primary mt-0.5 shrink-0"></i> <span><strong>Sedarmayanti.</strong> <em>Manajemen Perkantoran Modern.</em></span></li>
+                            <li class="flex gap-2"><i class="fa-solid fa-bookmark text-primary mt-0.5 shrink-0"></i> <span><strong>Wursanto.</strong> <em>Kearsipan.</em></span></li>
+                            <li class="flex gap-2"><i class="fa-solid fa-bookmark text-primary mt-0.5 shrink-0"></i> <span><strong>Sugiarto & Wahyono.</strong> <em>Administrasi Perkantoran Modern.</em></span></li>
+                            <li class="flex gap-2"><i class="fa-solid fa-bookmark text-primary mt-0.5 shrink-0"></i> <span><strong>Permendikbud.</strong> regulasi administrasi perkantoran.</span></li>
+                            <li class="flex gap-2"><i class="fa-solid fa-bookmark text-primary mt-0.5 shrink-0"></i> <span>Modul Pembelajaran Administrasi Perkantoran SMK.</span></li>
+                        </ul>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+        <!-- NAVIGATION BOTTOM DRAWER / SHEET -->
+        <div id="drawerOverlay" class="absolute inset-0 bg-slate-950/40 backdrop-blur-sm z-40 hidden transition-opacity duration-300"></div>
+        <div id="menuDrawer" class="absolute bottom-0 left-0 w-full bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 rounded-t-3xl shadow-[0_-10px_30px_rgba(0,0,0,0.15)] z-50 transform translate-y-full transition-transform duration-300 max-h-[70%] flex flex-col">
+            <!-- Drawer handle line -->
+            <div class="w-12 h-1 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto my-3 shrink-0"></div>
+            <div class="px-5 pb-2 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center shrink-0">
+                <span class="text-xs font-bold text-slate-500">DAFTAR ISI MATERI</span>
+                <button id="closeDrawer" class="text-slate-400 hover:text-slate-900 dark:hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <!-- Scrollable menu links list -->
+            <div class="overflow-y-auto p-4 space-y-1.5 flex-1 text-xs">
+                <a href="#pengertian" class="drawer-link block py-2 px-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-all"><i class="fa-solid fa-info-circle mr-2 text-primary"></i>1. Pengertian</a>
+                <a href="#tujuan" class="drawer-link block py-2 px-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-all"><i class="fa-solid fa-bullseye mr-2 text-primary"></i>2. Tujuan</a>
+                <a href="#jenis" class="drawer-link block py-2 px-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-all"><i class="fa-solid fa-envelope-open-text mr-2 text-primary"></i>3. Jenis Surat</a>
+                <a href="#alur-masuk" class="drawer-link block py-2 px-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-all"><i class="fa-solid fa-right-to-bracket mr-2 text-primary"></i>4. Alur Surat Masuk</a>
+                <a href="#alur-keluar" class="drawer-link block py-2 px-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-all"><i class="fa-solid fa-right-from-bracket mr-2 text-primary"></i>5. Alur Surat Keluar</a>
+                <a href="#pengarsipan" class="drawer-link block py-2 px-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-all"><i class="fa-solid fa-box-archive mr-2 text-primary"></i>6. Sistem Pengarsipan</a>
+                <a href="#peralatan" class="drawer-link block py-2 px-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-all"><i class="fa-solid fa-toolbox mr-2 text-primary"></i>7. Peralatan Kantor</a>
+                <a href="#pentingnya" class="drawer-link block py-2 px-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-all"><i class="fa-solid fa-triangle-exclamation mr-2 text-primary"></i>8. Mengapa Penting?</a>
+                <a href="#contoh-kasus" class="drawer-link block py-2 px-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-all"><i class="fa-solid fa-lightbulb mr-2 text-primary"></i>9. Contoh Kasus</a>
+                <a href="#ringkasan" class="drawer-link block py-2 px-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-all"><i class="fa-solid fa-sitemap mr-2 text-primary"></i>10. Ringkasan</a>
+                <a href="#latihan-soal" class="drawer-link block py-2 px-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-all"><i class="fa-solid fa-graduation-cap mr-2 text-primary"></i>Latihan Soal (Kuis)</a>
+                <a href="#referensi" class="drawer-link block py-2 px-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-all"><i class="fa-solid fa-book mr-2 text-primary"></i>Referensi</a>
+            </div>
+        </div>
+
+        <!-- FIXED FLOATING ACTIONS (BACK TO TOP) -->
+        <button id="backToTop" class="absolute bottom-4 right-4 w-10 h-10 bg-primary/95 text-white rounded-full flex justify-center items-center shadow-lg transform translate-y-12 opacity-0 transition-all duration-300 z-30" aria-label="Kembali ke atas">
+            <i class="fa-solid fa-arrow-up"></i>
+        </button>
+
+        <!-- STATIC FOOTER (MOUNTED INSIDE THE PORTRAIT CONTAINER FRAME) -->
+        <footer class="w-full bg-slate-100 dark:bg-slate-900 border-t border-slate-200/50 dark:border-slate-800/80 p-4 text-center shrink-0 z-10 text-[9px] text-slate-400">
+            <p class="font-bold text-slate-500">Tata Kelola Surat SMK ADMPER</p>
+            <p class="opacity-80 mt-1">Infografis Interaktif pembelajaran mandiri siswa SMK Perkantoran.</p>
+        </footer>
+
+    </div>
+
+    <!-- ==========================================
+       JAVASCRIPT CONTROL LOGIC
+       ========================================== -->
+    <script>
+        const scrollViewport = document.getElementById('scrollViewport');
+        const themeBtn = document.getElementById('themeBtn');
+        const menuToggleBtn = document.getElementById('menuToggleBtn');
+        const menuDrawer = document.getElementById('menuDrawer');
+        const drawerOverlay = document.getElementById('drawerOverlay');
+        const closeDrawer = document.getElementById('closeDrawer');
+        const backToTop = document.getElementById('backToTop');
+        const readingProgress = document.getElementById('readingProgress');
+
+        // Theme management
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            themeBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+        } else {
+            document.documentElement.classList.remove('dark');
+            themeBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+        }
+
+        themeBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            if (document.documentElement.classList.contains('dark')) {
+                localStorage.theme = 'dark';
+                themeBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+            } else {
+                localStorage.theme = 'light';
+                themeBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+            }
+        });
+
+        // Bottom drawer toggles
+        function openMenu() {
+            menuDrawer.classList.remove('translate-y-full');
+            drawerOverlay.classList.remove('hidden');
+        }
+        function closeMenu() {
+            menuDrawer.classList.add('translate-y-full');
+            drawerOverlay.classList.add('hidden');
+        }
+        menuToggleBtn.addEventListener('click', openMenu);
+        closeDrawer.addEventListener('click', closeMenu);
+        drawerOverlay.addEventListener('click', closeMenu);
+
+        // Click actions on drawer links
+        const drawerLinks = document.querySelectorAll('.drawer-link');
+        drawerLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                closeMenu();
+                if (targetElement) {
+                    scrollViewport.scrollTo({
+                        top: targetElement.offsetTop - 20,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Viewport scroll features (reading bar, back-to-top, reveal triggers)
+        scrollViewport.addEventListener('scroll', () => {
+            const currentScroll = scrollViewport.scrollTop;
+            const scrollHeight = scrollViewport.scrollHeight - scrollViewport.clientHeight;
+            
+            // Reading progress bar
+            const percent = (currentScroll / scrollHeight) * 100;
+            readingProgress.style.width = percent + '%';
+
+            // Show back-to-top
+            if (currentScroll > 300) {
+                backToTop.classList.remove('translate-y-12', 'opacity-0');
+            } else {
+                backToTop.classList.add('translate-y-12', 'opacity-0');
+            }
+
+            // Scroll reveal trigger
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (elementTop < windowHeight * 0.9) {
+                    element.classList.add('active');
+                }
+            });
+        });
+
+        // Smooth scroll back to top
+        backToTop.addEventListener('click', () => {
+            scrollViewport.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Trigger reveal check once at start
+        setTimeout(() => {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(el => el.classList.add('active'));
+        }, 300);
+
+        // Accordion function
+        function toggleAccordion(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('.fa-chevron-down');
+            if (content.style.maxHeight === '0px' || !content.style.maxHeight) {
+                content.style.maxHeight = content.scrollHeight + 'px';
+                icon.style.transform = 'rotate(180deg)';
+                button.classList.add('text-primary');
+            } else {
+                content.style.maxHeight = '0px';
+                icon.style.transform = 'rotate(0deg)';
+                button.classList.remove('text-primary');
+            }
+        }
+
+        // Timeline toggle function
+        function toggleTimeline(element) {
+            const description = element.querySelector('p');
+            if (description.style.maxHeight === '0px' || !description.style.maxHeight) {
+                description.style.maxHeight = description.scrollHeight + 'px';
+                element.classList.add('border-primary/40', 'bg-primary/5');
+            } else {
+                description.style.maxHeight = '0px';
+                element.classList.remove('border-primary/40', 'bg-primary/5');
+            }
+        }
+
+        // Toggle case study solutions
+        function toggleCase() {
+            const answer = document.getElementById('caseAnswer');
+            const icon = document.getElementById('caseIcon');
+            if (answer.style.maxHeight === '0px' || !answer.style.maxHeight) {
+                answer.style.maxHeight = answer.scrollHeight + 'px';
+                icon.className = 'fa-solid fa-eye-slash mr-1';
+            } else {
+                answer.style.maxHeight = '0px';
+                icon.className = 'fa-solid fa-eye mr-1';
+            }
+        }
+
+        // Kuis 10 Soal data
+        const questions = [
+            {
+                q: "Proses penanganan surat keluar diawali dengan kegiatan...",
+                options: [
+                    { text: "Penomoran naskah", correct: false },
+                    { text: "Penyusunan konsep surat", correct: true },
+                    { text: "Verifikasi stempel", correct: false },
+                    { text: "Pelipatan surat", correct: false }
+                ],
+                explanation: "Penyusunan konsep/rancangan tertulis adalah awal mula mutlak sirkulasi surat keluar sebelum mendapat paraf legalitas."
+            },
+            {
+                q: "Naskah surat yang dikirim dari pihak eksternal kepada instansi/perusahaan kita tergolong...",
+                options: [
+                    { text: "Surat Keluar", correct: false },
+                    { text: "Nota Memo", correct: false },
+                    { text: "Surat Masuk", correct: true },
+                    { text: "Undangan Dinas", correct: false }
+                ],
+                explanation: "Surat Masuk mencakup semua naskah tertulis yang dikirimkan pihak luar dan diserahkan ke instansi penerima."
+            },
+            {
+                q: "Petunjuk penyelesaian/instruksi tindak lanjut surat masuk dari pimpinan ditulis pada...",
+                options: [
+                    { text: "Lembar Disposisi", correct: true },
+                    { text: "Buku Agenda Masuk", correct: false },
+                    { text: "Kartu Kendali", correct: false },
+                    { text: "Map Sekat Guide", correct: false }
+                ],
+                explanation: "Lembar Disposisi disematkan bersama naskah surat agar pimpinan dapat menuliskan instruksi penanganan praktis untuk staf pelaksana."
+            },
+            {
+                q: "Metode pengarsipan yang berpatokan pada nama orang, instansi pengirim, atau penerima yang diurutkan A-Z disebut...",
+                options: [
+                    { text: "Sistem Masalah", correct: false },
+                    { text: "Sistem Wilayah", correct: false },
+                    { text: "Sistem Nomor", correct: false },
+                    { text: "Sistem Abjad", correct: true }
+                ],
+                explanation: "Sistem kearsipan Abjad menyortir file urut alfabet berdasarkan subjek nama perorangan atau korporasi."
+            },
+            {
+                q: "Sistem kearsipan kronologis menyusun tumpukan dokumen berdasarkan...",
+                options: [
+                    { text: "Asal geografi pengirim", correct: false },
+                    { text: "Perihal isi surat", correct: false },
+                    { text: "Waktu pembuatan/tanggal surat", correct: true },
+                    { text: "Urutan angka klasifikasi", correct: false }
+                ],
+                explanation: "Sistem kearsipan Tanggal (Kronologis) diatur berdasarkan urutan linear waktu: tahun, bulan, lalu tanggal penerbitan naskah."
+            },
+            {
+                q: "Lemari logam berpasang laci geser tegak untuk menyimpan map gantung (hanging folder) disebut...",
+                options: [
+                    { text: "Filing Cabinet", correct: true },
+                    { text: "Sekat Guide", correct: false },
+                    { text: "Snelhechter Map", correct: false },
+                    { text: "Buku Agenda", correct: false }
+                ],
+                explanation: "Filing cabinet adalah lemari besi kearsipan yang memiliki laci geser dalam jumlah bervariasi untuk menata arsip secara vertikal."
+            },
+            {
+                q: "Alat bukti autentisitas naskah yang dibubuhkan di samping tanda tangan pimpinan adalah...",
+                options: [
+                    { text: "Nomor registrasi kearsipan", correct: false },
+                    { text: "Stempel instansi", correct: true },
+                    { text: "Tanda terima kurir", correct: false },
+                    { text: "Lembar Disposisi", correct: false }
+                ],
+                explanation: "Stempel instansi/lembaga merupakan lambang kewibawaan dan keabsahan hukum atas naskah persuratan resmi."
+            },
+            {
+                q: "Buku logs harian pencatatan semua surat masuk & keluar instansi dalam setahun disebut...",
+                options: [
+                    { text: "Lembar Pengantar", correct: false },
+                    { text: "Buku Agenda", correct: true },
+                    { text: "Buku Ekspedisi", correct: false },
+                    { text: "Kartu Indeks", correct: false }
+                ],
+                explanation: "Buku agenda menjadi media logbook wajib harian untuk mencatat semua kronologis pertukaran surat instansi."
+            },
+            {
+                q: "Surat Tugas dan Surat Keputusan dinas buatan organisasi kita untuk pihak luar dinamakan...",
+                options: [
+                    { text: "Surat Masuk", correct: false },
+                    { text: "Surat Keluar", correct: true },
+                    { text: "Nota Dinas", correct: false },
+                    { text: "Nota Memo", correct: false }
+                ],
+                explanation: "Naskah buatan internal yang dikirimkan keluar dari batas lingkungan organisasi dimasukkan dalam kelompok Surat Keluar."
+            },
+            {
+                q: "Sistem kearsipan yang memilah surat berdasarkan subjek perihal urusan (misal: keuangan, kepegawaian) disebut...",
+                options: [
+                    { text: "Sistem Masalah", correct: true },
+                    { text: "Sistem Wilayah", correct: false },
+                    { text: "Sistem Nomor", correct: false },
+                    { text: "Sistem Abjad", correct: false }
+                ],
+                explanation: "Sistem Masalah (Subjective) memetakan berkas arsip berlandaskan kualifikasi pokok masalah atau konten perihal utama surat."
+            }
+        ];
+
+        let currentQIndex = 0;
+        let score = 0;
+        let selectedAnsw = null;
+
+        const qNum = document.getElementById('qNum');
+        const qScore = document.getElementById('qScore');
+        const qProgress = document.getElementById('qProgress');
+        const qText = document.getElementById('qText');
+        const qOptions = document.getElementById('qOptions');
+        const qFeedback = document.getElementById('qFeedback');
+        const qNextBtn = document.getElementById('qNextBtn');
+        const quizCard = document.getElementById('quizCard');
+        const quizResult = document.getElementById('quizResult');
+        const finalScore = document.getElementById('finalScore');
+        const resultTitle = document.getElementById('resultTitle');
+        const resultComment = document.getElementById('resultComment');
+
+        function renderQuestion() {
+            selectedAnsw = null;
+            qNextBtn.disabled = true;
+            qFeedback.className = 'hidden';
+            
+            const currentQ = questions[currentQIndex];
+            qNum.innerText = currentQIndex + 1;
+            qScore.innerText = score;
+            qProgress.style.width = ((currentQIndex + 1) / questions.length) * 100 + '%';
+            qText.innerText = currentQ.q;
+            qOptions.innerHTML = '';
+
+            // Shuffle option list using simple map sort to randomise placement
+            const optionsWithShuffled = currentQ.options
+                .map(opt => ({ opt, sort: Math.random() }))
+                .sort((a, b) => a.sort - b.sort)
+                .map(({ opt }) => opt);
+
+            optionsWithShuffled.forEach((option, index) => {
+                const prefix = ['A', 'B', 'C', 'D'][index];
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3 text-[10px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 flex items-center gap-3 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all font-medium';
+                btn.innerHTML = `<span class="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center font-bold shrink-0 text-slate-500">${prefix}</span> ${option.text}`;
+                
+                btn.addEventListener('click', () => {
+                    if (selectedAnsw === null) {
+                        selectAnswer(btn, option, currentQ);
+                    }
+                });
+                qOptions.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(button, option, currentQ) {
+            selectedAnsw = option;
+            const buttons = qOptions.querySelectorAll('button');
+            buttons.forEach(btn => btn.disabled = true);
+
+            qFeedback.classList.remove('hidden');
+            if (option.correct) {
+                button.classList.add('border-green-500', 'bg-green-50/20');
+                button.querySelector('span').className = 'w-6 h-6 rounded-full bg-green-500 text-white flex items-center justify-center font-bold shrink-0';
+                score += 10;
+                qScore.innerText = score;
+                qFeedback.className = 'p-3 rounded-xl text-[10px] bg-green-100/50 dark:bg-green-900/10 border-l-4 border-green-500 text-green-700 dark:text-green-400 mt-3 leading-relaxed';
+                qFeedback.innerHTML = `<strong>✅ Benar!</strong> <p class="mt-1">${currentQ.explanation}</p>`;
+            } else {
+                button.classList.add('border-red-500', 'bg-red-50/20');
+                button.querySelector('span').className = 'w-6 h-6 rounded-full bg-red-500 text-white flex items-center justify-center font-bold shrink-0';
+                
+                // Show where correct is
+                buttons.forEach(btn => {
+                    const btnText = btn.innerText.substring(2).trim();
+                    const relatedOption = currentQ.options.find(o => o.text === btnText);
+                    if (relatedOption && relatedOption.correct) {
+                        btn.classList.add('border-green-500', 'bg-green-50/10');
+                        btn.querySelector('span').className = 'w-6 h-6 rounded-full bg-green-500 text-white flex items-center justify-center font-bold shrink-0';
+                    }
+                });
+
+                qFeedback.className = 'p-3 rounded-xl text-[10px] bg-red-100/50 dark:bg-red-900/10 border-l-4 border-red-500 text-red-700 dark:text-red-400 mt-3 leading-relaxed';
+                qFeedback.innerHTML = `<strong>❌ Salah!</strong> <p class="mt-1">${currentQ.explanation}</p>`;
+            }
+            qNextBtn.disabled = false;
+        }
+
+        function nextQuestion() {
+            currentQIndex++;
+            if (currentQIndex < questions.length) {
+                renderQuestion();
+            } else {
+                // Show quiz summary
+                quizCard.classList.add('hidden');
+                quizResult.classList.remove('hidden');
+                finalScore.innerText = score;
+                
+                if (score >= 80) {
+                    resultTitle.innerHTML = '🎉 Hebat & Luar Biasa!';
+                    resultComment.innerText = 'Kamu memiliki pemahaman materi persuratan dinas perkantoran yang sangat kokoh dan siap untuk evaluasi kerja nyata!';
+                } else {
+                    resultTitle.innerHTML = '📚 Ayo Belajar Lagi!';
+                    resultComment.innerText = 'Nilai kuis belum memenuhi standar kompetensi minimal (80/100). Ayo tinjau ulang modul visual di atas dan ulangi pengerjaan kuis!';
+                }
+            }
+        }
+
+        function restartQuiz() {
+            currentQIndex = 0;
+            score = 0;
+            quizCard.classList.remove('hidden');
+            quizResult.classList.add('hidden');
+            renderQuestion();
+        }
+
+        // Start quiz immediately
+        renderQuestion();
+
+        // Ripple buttons click effect
+        document.querySelectorAll('.btn-ripple').forEach(button => {
+            button.addEventListener('click', function (e) {
+                const rect = e.target.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const ripple = document.createElement('span');
+                ripple.className = 'ripple';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+    </script>
+</body>
+</html>
